@@ -1,0 +1,3 @@
+{% extends "shop/base.html" %}{% block body %}<h1>Menu</h1>
+<form class="filters"><input name="q" value="{{ q }}" placeholder="Search dishes" aria-label="Search dishes"><select name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button>Search</button></form>
+{% for d in dishes %}{% include "shop/dish.html" %}{% empty %}<p>No dishes match. Try another search.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "shop/base.html" %}{% block body %}
+<section class="hero"><h1>Slow fire, saffron and a table by the oak</h1><p>Hyderabadi classics and tandoor plates, cooked to order.</p><a class="btn" href="{% url 'menu' %}">Explore menu</a> <a href="{% url 'book' %}">Book a table</a></section>
+<h2>Popular dishes</h2>{% for d in popular %}{% include "shop/dish.html" %}{% empty %}<p>Our menu is being prepared.</p>{% endfor %}
+<h2>About us</h2><p>A neighbourhood kitchen built around the dum pot and the tandoor.</p>{% endblock %}

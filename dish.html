@@ -1,0 +1,3 @@
+<article class="dish">{% if d.image %}<img src="{{ d.image.url }}" alt="{{ d.name }}">{% endif %}
+<div><h3>{{ d.name }}</h3><p>{{ d.description }}</p><small>{{ d.category }}{% if d.popular %}, popular{% endif %}</small></div>
+<div class="buy"><strong>₹{{ d.price }}</strong>{% if d.available %}<form method="post" action="{% url 'cart_update' d.pk %}">{% csrf_token %}<input type="hidden" name="from" value="menu"><button name="action" value="add">Add to cart</button></form>{% else %}<em>Sold out</em>{% endif %}</div></article>

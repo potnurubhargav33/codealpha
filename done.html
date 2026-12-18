@@ -1,0 +1,2 @@
+{% extends "shop/base.html" %}{% block body %}<h1>Order placed</h1><p>Reference <strong>{{ order.reference }}</strong>. Status: {{ order.status }}.</p>
+<ul>{% for i in order.items.all %}<li>{{ i.dish.name }} × {{ i.quantity }}</li>{% endfor %}</ul><p>Total ₹{{ order.total }}</p>{% endblock %}

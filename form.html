@@ -1,0 +1,2 @@
+{% extends "shop/base.html" %}{% block body %}<h1>{{ title }}</h1>{% if total %}<p>Amount payable: ₹{{ total }}</p>{% endif %}
+<form class="stack" method="post">{% csrf_token %}{{ form.as_p }}<button>{{ button }}</button></form>{% endblock %}

@@ -1,0 +1,6 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saffron &amp; Oak</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'shop/style.css' %}"></head><body>
+<header><a class="brand" href="{% url 'home' %}">Saffron &amp; Oak</a><nav><a href="{% url 'menu' %}">Menu</a><a href="{% url 'book' %}">Book a table</a><a href="{% url 'cart' %}">Cart</a>{% if user.is_staff %}<a href="{% url 'dashboard' %}">Dashboard</a>{% endif %}</nav></header>
+<main>{% for m in messages %}<p class="note" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>Saffron &amp; Oak. Open daily, 11:00 to 23:00.</footer></body></html>

@@ -1,0 +1,6 @@
+{% extends "shop/base.html" %}{% block body %}<h1>Your cart</h1>
+{% for l in lines %}<div class="row"><span>{{ l.dish.name }} (₹{{ l.dish.price }}) × {{ l.qty }}</span><strong>₹{{ l.amount }}</strong>
+<form method="post" action="{% url 'cart_update' l.dish.pk %}">{% csrf_token %}<button name="action" value="less" aria-label="One fewer">−</button> <button name="action" value="add" aria-label="One more">+</button> <button name="action" value="remove">Remove</button></form></div>
+{% empty %}<p>Your cart is empty.</p>{% endfor %}
+{% if lines %}<p>Subtotal ₹{{ subtotal }}<br>GST (5%) ₹{{ tax }}<br><strong>Total ₹{{ total }}</strong></p><a class="btn" href="{% url 'checkout' %}">Proceed to checkout</a>{% endif %}
+<p><a href="{% url 'menu' %}">Continue shopping</a></p>{% endblock %}
